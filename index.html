@@ -1,0 +1,828 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Invitación Boda Luna y Jose</title>
+    <link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Montserrat:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --olive-dark: #3b483c;
+            --olive-primary: #556b2f;
+            --olive-light: #8fbc8f;
+            --olive-bg: #f4f6f3;
+            --accent-gold: #c59b27;
+            --bg-cream: #faf9f6;
+            --text-main: #2e352f;
+            --white: #ffffff;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: var(--bg-cream);
+            color: var(--text-main);
+            margin: 0;
+            padding: 0;
+            line-height: 1.7;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* Tipografía para títulos: The Seasons con respaldo editorial */
+        h2, h3, h4 {
+            font-family: 'The Seasons', 'Playfair Display', 'Cormorant Garamond', serif;
+            font-weight: 400;
+        }
+
+        /* --- ILUSTRACIONES LATERALES PINTADAS A MANO EN TONOS PASTEL --- */
+        .side-doodles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100vh;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .doodle {
+            position: absolute;
+            opacity: 0.55;
+            filter: drop-shadow(0 2px 4px rgba(85, 107, 47, 0.05));
+        }
+
+        .doodle-plane-left {
+            top: 22%;
+            left: 2.5%;
+            width: 115px;
+            transform: rotate(-8deg);
+        }
+
+        .doodle-suitcase-left {
+            bottom: 14%;
+            left: 2.8%;
+            width: 110px;
+            transform: rotate(5deg);
+        }
+
+        .doodle-balloon-right {
+            top: 26%;
+            right: 2.8%;
+            width: 105px;
+            transform: rotate(6deg);
+        }
+
+        .doodle-compass-right {
+            bottom: 15%;
+            right: 2.5%;
+            width: 105px;
+            transform: rotate(-7deg);
+        }
+
+        /* --- BARRA DE NAVEGACIÓN Y MENÚ HAMBURGUESA --- */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background-color: rgba(250, 249, 246, 0.95);
+            backdrop-filter: blur(5px);
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+            border-bottom: 1px solid rgba(85, 107, 47, 0.15);
+        }
+
+        .nav-container {
+            max-width: 1100px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 25px;
+        }
+
+        .nav-logo {
+            font-family: 'Amoresa', 'Alex Brush', cursive;
+            font-size: 2rem;
+            font-weight: 400;
+            color: var(--olive-dark);
+            text-decoration: none;
+            letter-spacing: 1px;
+            line-height: 1;
+        }
+
+        .menu-toggle {
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            width: 28px;
+            height: 20px;
+            background: transparent;
+            border: none;
+            cursor: pointer;
+            z-index: 1001;
+            padding: 0;
+        }
+
+        .menu-toggle span {
+            width: 100%;
+            height: 3px;
+            background-color: var(--olive-dark);
+            border-radius: 2px;
+            transition: all 0.3s ease;
+        }
+
+        .nav-links {
+            position: fixed;
+            top: 0;
+            right: -100%;
+            width: 80%;
+            max-width: 320px;
+            height: 100vh;
+            background-color: var(--bg-cream);
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-start;
+            align-items: flex-start;
+            padding: 100px 30px 40px 30px;
+            gap: 20px;
+            box-shadow: -5px 0 20px rgba(0,0,0,0.1);
+            transition: right 0.4s ease;
+            z-index: 1000;
+            overflow-y: auto;
+            box-sizing: border-box;
+        }
+
+        .nav-links.active {
+            right: 0;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--olive-dark);
+            font-size: 1.05rem;
+            font-weight: 500;
+            transition: color 0.3s;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            width: 100%;
+        }
+
+        .nav-links a:hover {
+            color: var(--accent-gold);
+        }
+
+        .menu-toggle.open span:nth-child(1) {
+            transform: translateY(8.5px) rotate(45deg);
+        }
+        .menu-toggle.open span:nth-child(2) {
+            opacity: 0;
+        }
+        .menu-toggle.open span:nth-child(3) {
+            transform: translateY(-8.5px) rotate(-45deg);
+        }
+
+        .nav-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100vh;
+            background: rgba(0, 0, 0, 0.4);
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+            z-index: 999;
+        }
+
+        .nav-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        /* --- PORTADA / HEADER (FONDO: fondo.png) --- */
+        header {
+            position: relative;
+            z-index: 2;
+            height: 85vh;
+            background-color: #495749;
+            background-image: linear-gradient(rgba(46, 53, 47, 0.40), rgba(46, 53, 47, 0.40)), 
+                              url('fondo.png'), url('fondo.jpg');
+            background-repeat: no-repeat;
+            background-position: center center;
+            background-size: cover;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: var(--white);
+            padding: 0 20px;
+            margin-top: 60px;
+        }
+
+        header h1 {
+            font-family: 'Amoresa', 'Alex Brush', cursive;
+            font-size: 5.4rem;
+            margin: 0;
+            letter-spacing: 2px;
+            font-weight: 400;
+            line-height: 1.1;
+            text-shadow: 0 3px 12px rgba(0,0,0,0.32);
+        }
+
+        header .olive-icon {
+            font-size: 1.8rem;
+            margin: 12px 0;
+            color: #d8e2dc;
+        }
+
+        header p {
+            font-size: 1.3rem;
+            margin: 0;
+            font-weight: 300;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+        }
+
+        /* --- CUENTA ATRÁS EN PORTADA --- */
+        .countdown {
+            display: flex;
+            gap: 14px;
+            margin-top: 28px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .countdown-item {
+            background-color: rgba(59, 72, 60, 0.72);
+            backdrop-filter: blur(4px);
+            border: 1px solid rgba(255, 255, 255, 0.28);
+            border-radius: 10px;
+            padding: 12px 16px;
+            min-width: 72px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+        }
+
+        .countdown-number {
+            display: block;
+            font-family: 'The Seasons', 'Playfair Display', 'Cormorant Garamond', serif;
+            font-size: 2rem;
+            font-weight: 600;
+            line-height: 1.1;
+            color: var(--white);
+        }
+
+        .countdown-label {
+            display: block;
+            font-size: 0.7rem;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            color: #e6ece6;
+            margin-top: 4px;
+        }
+
+        /* --- INDICADOR DESLIZA + FLECHA CON TIRABUZÓN --- */
+        .scroll-cue {
+            display: inline-flex;
+            flex-direction: column;
+            align-items: center;
+            margin-top: 26px;
+            text-decoration: none;
+            color: var(--white);
+            opacity: 0.95;
+            transition: opacity 0.3s ease;
+        }
+
+        .scroll-cue:hover {
+            opacity: 1;
+        }
+
+        .scroll-cue-text {
+            font-size: 1.05rem;
+            letter-spacing: 3.5px;
+            text-transform: uppercase;
+            font-weight: 500;
+            text-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
+            margin-bottom: 6px;
+        }
+
+        .scroll-cue-arrow {
+            width: 40px;
+            height: 62px;
+            filter: drop-shadow(0 2px 5px rgba(0, 0, 0, 0.35));
+            animation: floatDown 2.2s ease-in-out infinite;
+        }
+
+        @keyframes floatDown {
+            0%, 100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(6px);
+            }
+        }
+
+        /* --- SECCIONES Y CONTENEDORES --- */
+        .container {
+            position: relative;
+            z-index: 2;
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 70px 20px;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.6rem;
+            color: var(--olive-dark);
+            margin-bottom: 15px;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '🌿';
+            display: block;
+            font-size: 1.2rem;
+            margin-top: 5px;
+            opacity: 0.85;
+        }
+
+        .intro {
+            text-align: center;
+            font-size: 1.75rem;
+            font-family: 'The Seasons', 'Playfair Display', 'Cormorant Garamond', serif;
+            font-style: italic;
+            color: var(--olive-dark);
+            margin-bottom: 50px;
+            line-height: 1.6;
+            padding: 0 10px;
+        }
+
+        /* FOTO DE PEDIDA Y PLANNING: ENTERAS, CENTRADAS Y SIN RECORTES */
+        .couple-photo-wrap {
+            display: block;
+            width: 100%;
+            max-width: 550px;
+            margin: 0 auto 60px auto;
+            padding: 12px;
+            background-color: var(--white);
+            border-radius: 14px;
+            box-shadow: 0 10px 28px rgba(59, 72, 60, 0.12);
+            border: 1px solid rgba(85, 107, 47, 0.15);
+            box-sizing: border-box;
+            text-align: center;
+        }
+
+        .couple-photo-wrap img {
+            display: block;
+            width: 100%;
+            height: auto;
+            max-height: none;
+            object-fit: contain;
+            margin: 0 auto;
+            border-radius: 8px;
+        }
+
+        .planning-image-wrap {
+            width: 100%;
+            max-width: 720px;
+            margin: 25px auto 15px auto;
+            padding: 10px;
+            background-color: var(--olive-bg);
+            border-radius: 12px;
+            border: 1px solid rgba(85, 107, 47, 0.15);
+            box-sizing: border-box;
+        }
+
+        .planning-image-wrap img {
+            display: block;
+            width: 100%;
+            height: auto;
+            max-height: none;
+            object-fit: contain;
+            margin: 0 auto;
+            border-radius: 8px;
+        }
+
+        .event-card {
+            background: var(--white);
+            padding: 40px 30px;
+            border-radius: 12px;
+            box-shadow: 0 8px 25px rgba(85, 107, 47, 0.08);
+            border: 1px solid rgba(85, 107, 47, 0.12);
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .event-card h3 {
+            font-size: 2.2rem;
+            color: var(--olive-primary);
+            margin-top: 0;
+        }
+
+        .btn {
+            display: inline-block;
+            background-color: var(--olive-primary);
+            color: var(--white);
+            padding: 14px 34px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.95rem;
+            margin-top: 15px;
+            letter-spacing: 1px;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 12px rgba(85, 107, 47, 0.2);
+        }
+
+        .btn:hover {
+            background-color: var(--olive-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(85, 107, 47, 0.3);
+        }
+
+        .btn-gold {
+            background-color: var(--accent-gold);
+            color: var(--white);
+        }
+
+        .btn-gold:hover {
+            background-color: #a8831f;
+        }
+
+        /* Grid de Lugares de Interés */
+        .interest-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 24px;
+            margin-bottom: 60px;
+            align-items: stretch;
+        }
+
+        .interest-card {
+            background: var(--white);
+            padding: 28px 22px;
+            border-radius: 12px;
+            border: 1px solid rgba(85, 107, 47, 0.15);
+            text-align: center;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.03);
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-start;
+        }
+
+        .interest-card h4 {
+            font-size: 1.65rem;
+            color: var(--olive-dark);
+            margin-top: 0;
+            margin-bottom: 10px;
+            min-height: 52px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .interest-card p {
+            font-size: 0.88rem;
+            color: #666;
+            margin-top: 0;
+            margin-bottom: 22px;
+            min-height: 112px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .place-links {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .place-links .btn {
+            margin-top: 0;
+            padding: 10px 18px;
+            font-size: 0.85rem;
+            display: block;
+        }
+
+        footer {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            padding: 40px 20px;
+            background-color: var(--olive-dark);
+            color: var(--bg-cream);
+            font-size: 0.95rem;
+            letter-spacing: 1px;
+        }
+
+        footer p {
+            margin: 5px 0;
+        }
+
+        /* En pantallas medianas/móviles ocultamos los dibujos laterales para no pisar el texto */
+        @media (max-width: 1180px) {
+            .side-doodles {
+                display: none;
+            }
+        }
+
+        @media (max-width: 768px) {
+            header {
+                height: 82vh;
+                min-height: 520px;
+                background-position: center 45%;
+                background-size: cover;
+            }
+            header h1 {
+                font-size: 4rem;
+            }
+            .section-title {
+                font-size: 2.2rem;
+            }
+            .couple-photo-wrap,
+            .planning-image-wrap {
+                max-width: 100%;
+                padding: 8px;
+            }
+            .interest-card h4,
+            .interest-card p {
+                min-height: auto;
+            }
+            .countdown {
+                gap: 8px;
+            }
+            .countdown-item {
+                min-width: 62px;
+                padding: 10px 10px;
+            }
+            .countdown-number {
+                font-size: 1.65rem;
+            }
+            .scroll-cue {
+                margin-top: 20px;
+            }
+            .scroll-cue-text {
+                font-size: 0.95rem;
+            }
+            .scroll-cue-arrow {
+                width: 36px;
+                height: 54px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- DIBUJOS LATERALES MINIMALISTAS PINTADOS A MANO (TONOS PASTEL) -->
+    <div class="side-doodles" aria-hidden="true">
+        <!-- Avión de papel pastel (izquierda arriba) -->
+        <svg class="doodle doodle-plane-left" viewBox="0 0 140 120" fill="none">
+            <path d="M22 48 L114 20 L66 76 Z" fill="#dce7ec" opacity="0.85" />
+            <path d="M66 76 L114 20 L94 84 Z" fill="#e8dfd3" opacity="0.85" />
+            <path d="M20 48 C52 38, 84 28, 115 19 C104 42, 98 63, 93 85 C82 78, 74 73, 66 76 L58 92 L54 71 Z" stroke="#9ab0b8" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+            <path d="M54 71 L114 20" stroke="#9ab0b8" stroke-width="1.9" stroke-linecap="round" />
+            <path d="M12 72 C24 85, 36 88, 46 82" stroke="#b5c4b1" stroke-width="2" stroke-linecap="round" stroke-dasharray="3 6" />
+        </svg>
+
+        <!-- Maleta vintage pastel (izquierda abajo) -->
+        <svg class="doodle doodle-suitcase-left" viewBox="0 0 140 130" fill="none">
+            <rect x="24" y="42" width="90" height="62" rx="12" fill="#f0e2d2" opacity="0.85" />
+            <rect x="44" y="42" width="8" height="62" rx="3" fill="#cfd9cb" />
+            <rect x="86" y="42" width="8" height="62" rx="3" fill="#cfd9cb" />
+            <path d="M34 42 L104 42 C111 42, 114 46, 114 53 L114 93 C114 100, 110 104, 103 104 L35 104 C28 104, 24 100, 24 93 L24 53 C24 46, 28 42, 34 42 Z" stroke="#b8a38c" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+            <path d="M55 42 L55 31 C55 27, 83 27, 83 31 L83 42" stroke="#b8a38c" stroke-width="2.5" stroke-linecap="round" />
+            <path d="M94 52 L105 63 L98 70 L88 59 Z" fill="#dce7ec" stroke="#9ab0b8" stroke-width="1.6" stroke-linejoin="round" />
+        </svg>
+
+        <!-- Globo aerostático pastel (derecha arriba) -->
+        <svg class="doodle doodle-balloon-right" viewBox="0 0 130 150" fill="none">
+            <path d="M65 14 C94 14, 108 36, 106 60 C104 82, 84 96, 77 108 L53 108 C46 96, 26 82, 24 60 C22 36, 36 14, 65 14 Z" fill="#dde6d8" opacity="0.85" />
+            <path d="M65 14 C79 14, 86 38, 84 62 C82 82, 74 96, 70 108 L60 108 C56 96, 48 82, 46 62 C44 38, 51 14, 65 14 Z" fill="#f3e6d8" opacity="0.85" />
+            <path d="M65 14 C94 14, 108 36, 106 60 C104 82, 84 96, 77 108 L53 108 C46 96, 26 82, 24 60 C22 36, 36 14, 65 14 Z" stroke="#9eb098" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+            <path d="M56 108 L58 118 M74 108 L72 118" stroke="#b8a38c" stroke-width="2" stroke-linecap="round" />
+            <rect x="54" y="118" width="22" height="16" rx="4" fill="#ead8c5" stroke="#b8a38c" stroke-width="2.2" />
+        </svg>
+
+        <!-- Brújula minimalista pastel (derecha abajo) -->
+        <svg class="doodle doodle-compass-right" viewBox="0 0 130 130" fill="none">
+            <circle cx="65" cy="65" r="42" fill="#e6ece8" opacity="0.8" />
+            <circle cx="65" cy="65" r="42" stroke="#9eb098" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="180 8 70 6" />
+            <circle cx="65" cy="65" r="33" stroke="#c4b5a2" stroke-width="1.5" stroke-dasharray="4 6" />
+            <path d="M65 34 L73 65 L65 96 L57 65 Z" fill="#f2dfd3" stroke="#b89f8d" stroke-width="2" stroke-linejoin="round" />
+            <path d="M65 34 L73 65 L57 65 Z" fill="#dce7ec" />
+            <circle cx="65" cy="65" r="4" fill="#faf9f6" stroke="#9eb098" stroke-width="2" />
+        </svg>
+    </div>
+
+    <!-- MENÚ NAVEGACIÓN -->
+    <nav>
+        <div class="nav-container">
+            <a href="#inicio" class="nav-logo">L & J</a>
+            <button class="menu-toggle" id="menuToggle" aria-label="Abrir menú">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+            <div class="nav-links" id="navLinks">
+                <a href="#inicio" class="nav-item">Inicio</a>
+                <a href="#el-dia" class="nav-item">El Gran Día</a>
+                <a href="#asistencia" class="nav-item">Confirmación</a>
+                <a href="#preboda" class="nav-item">Preboda</a>
+                <a href="#interes" class="nav-item">Lugares de Interés</a>
+            </div>
+        </div>
+    </nav>
+    <div class="nav-overlay" id="navOverlay"></div>
+
+    <!-- PORTADA (FONDO: fondo.png) -->
+    <header id="inicio">
+        <h1>Luna & Jose</h1>
+        <div class="olive-icon">🌿 🌿 🌿</div>
+        <p>8 de Mayo de 2027 — Nos Casamos</p>
+
+        <div class="countdown" id="countdown" aria-label="Cuenta atrás para la boda">
+            <div class="countdown-item">
+                <span class="countdown-number" id="days">000</span>
+                <span class="countdown-label">Días</span>
+            </div>
+            <div class="countdown-item">
+                <span class="countdown-number" id="hours">00</span>
+                <span class="countdown-label">Horas</span>
+            </div>
+            <div class="countdown-item">
+                <span class="countdown-number" id="minutes">00</span>
+                <span class="countdown-label">Minutos</span>
+            </div>
+            <div class="countdown-item">
+                <span class="countdown-number" id="seconds">00</span>
+                <span class="countdown-label">Segundos</span>
+            </div>
+        </div>
+
+        <a href="#contenido" class="scroll-cue" aria-label="Desliza hacia abajo">
+            <span class="scroll-cue-text">Desliza</span>
+            <svg class="scroll-cue-arrow" viewBox="0 0 44 72" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                <!-- Trazo descendente con rizo / tirabuzón -->
+                <path d="M22 4 C22 14, 32 16, 32 23 C32 30, 12 30, 12 23 C12 16, 28 16, 28 27 C28 36, 22 42, 22 64" />
+                <!-- Punta de flecha -->
+                <path d="M15 57 L22 65 L29 57" />
+            </svg>
+        </a>
+    </header>
+
+    <div class="container" id="contenido">
+        <!-- FRASE DE INTRODUCCIÓN -->
+        <div class="intro">
+            "Acompáñanos en el viaje de nuestra vida"
+        </div>
+
+        <!-- FOTO DE PEDIDA (pedida.png) -->
+        <div class="couple-photo-wrap">
+            <img src="pedida.png" alt="Pedida de Luna y Jose" onerror="this.onerror=null;this.src='pedida.jpg';">
+        </div>
+
+        <!-- SECCIÓN 1: EL GRAN DÍA (IMAGEN planning + ENLACE DEL SITIO) -->
+        <section id="el-dia">
+            <h2 class="section-title">El Gran Día</h2>
+            <div class="event-card">
+                <h3>Ermita Madre de Dios del Campo</h3>
+                <p style="margin-bottom: 10px;">Os esperamos para compartir un día inolvidable entre olivos, alegría y las personas que más queremos.</p>
+
+                <div class="planning-image-wrap">
+                    <img src="planning.png" alt="Planning del Gran Día" onerror="this.onerror=null;this.src='planning.jpg';">
+                </div>
+
+                <a href="https://www.google.es/maps/place/Ermita+Madre+de+Dios+del+Campo/@38.0227279,-3.3579244,660m/data=!3m2!1e3!4b1!4m6!3m5!1s0xd6ef3f3c7c27229:0xeaba9b0ac33fc78f!8m2!3d38.0227279!4d-3.3553495!16s%2Fg%2F11dztjwb29?hl=es&entry=ttu&g_ep=EgoyMDI2MTAxMy4wIKXMDSoASAFQAw%3D%3D" target="_blank" class="btn">Ver Ubicación en Google Maps</a>
+            </div>
+        </section>
+
+        <!-- SECCIÓN 2: CONFIRMACIÓN DE ASISTENCIA -->
+        <section id="asistencia">
+            <h2 class="section-title">Confirmación de Asistencia</h2>
+            <div class="event-card" style="background-color: var(--olive-bg);">
+                <p>Por favor, confirma tu asistencia y la de tus acompañantes en el siguiente enlace:</p>
+                <a href="https://docs.google.com/forms/d/e/1FAIpQLSfdq2j3H0-5SWvPEebyau5vx_NUeKFFd1zzPN8DQ8CCIpb6nQ/viewform?usp=sharing" target="_blank" class="btn btn-gold">Confirmar Asistencia Aquí</a>
+            </div>
+        </section>
+
+        <!-- SECCIÓN 3: PREBODA -->
+        <section id="preboda">
+            <h2 class="section-title">Preboda</h2>
+            <div class="event-card" style="background-color: var(--olive-bg);">
+                <h3>Bienvenida de Viernes</h3>
+                <p><strong>Viernes, 7 de mayo de 2027</strong></p>
+                <p>Queremos empezar a celebrar con vosotros desde el viernes. Muy pronto os confirmaremos el lugar y la hora exacta donde nos reuniremos para romper el hielo y comenzar el fin de semana.</p>
+                <p style="font-size: 0.9rem; color: #666; font-style: italic;">(Hora y lugar pendientes de determinar)</p>
+            </div>
+        </section>
+
+        <!-- SECCIÓN 4: LUGARES DE INTERÉS EN LA WEB -->
+        <section id="interes">
+            <h2 class="section-title">Lugares de Interés</h2>
+            <p style="text-align: center; margin-bottom: 30px; color: #666;">Os dejamos algunas recomendaciones personales para que disfrutéis al máximo de vuestra estancia en Úbeda:</p>
+            <div class="interest-grid">
+                <!-- ALOJAMIENTOS -->
+                <div class="interest-card">
+                    <h4>🏡 Alojamientos</h4>
+                    <p>Os dejamos unas recomendaciones de apartamentos y hoteles. Úbeda es pequeño, cualquier sitio es bueno, pero mejor por el casco histórico</p>
+                    <div class="place-links">
+                        <a href="https://www.booking.com/hotel/es/apartamentos-turisticos-torres-de-santiago-ubeda1.es.html?aid=318615&label=New_Spanish_ES_ES_21463012105-LPwjRe8TaU%2Ats8W_n17MsAS821375203431%3Apl%3Ata%3Ap1%3Ap2%3Aac%3Aap%3Aneg&sid=16ee15cfd8c4027056bb5dd2c4027278&dest_id=-405326&dest_type=city&dist=0&group_adults=2&group_children=0&hapos=1&hpos=1&no_rooms=1&req_adults=2&req_children=0&room1=A%2CA&sb_price_type=total&sr_order=popularity&srepoch=1795985542&srpvid=0ae6932d39618826369629122b3aaf60&type=total&ucfs=1&" target="_blank" class="btn">Torres de Santiago</a>
+                        <a href="https://www.booking.com/hotel/es/rosaleda-de-don-pedro.es.html?aid=311090&label=hotel-91973-es-PbAt0jpgQMtjIcnPWoNsKwS434524063081%3Apl%3Ata%3Ap1%3Ap2%3Aac%3Aap%3Aneg%3Afi%3Atikwd-10653473922%3Alp9230689%3Ali%3Adec%3Adm%3Appccp%3DUmFuZG9tSVYkc2RlIyh9YcGt_tphEo8pawEozW2KQ80&sid=16ee15cfd8c4027056bb5dd2c4027278&dest_id=-405326&dest_type=city&dist=0&group_adults=2&group_children=0&hapos=1&hpos=1&no_rooms=1&req_adults=2&req_children=0&room1=A%2CA&sb_price_type=total&sr_order=popularity&srepoch=1795985638&srpvid=43b6aec42452d8b189fb2bbf7b89ba99&type=total&ucfs=1&" target="_blank" class="btn">Rosaleda de Don Pedro</a>
+                        <a href="https://www.booking.com/hotel/es/el-postigo.es.html?aid=311090&label=hotel-91973-es-PbAt0jpgQMtjIcnPWoNsKwS434524063081%3Apl%3Ata%3Ap1%3Ap2%3Aac%3Aap%3Aneg%3Afi%3Atikwd-10653473922%3Alp9230689%3Ali%3Adec%3Adm%3Appccp%3DUmFuZG9tSVYkc2RlIyh9YcGt_tphEo8pawEozW2KQ80&sid=16ee15cfd8c4027056bb5dd2c4027278&dest_id=-405326&dest_type=city&dist=0&group_adults=2&group_children=0&hapos=13&hpos=13&no_rooms=1&req_adults=2&req_children=0&room1=A%2CA&sb_price_type=total&sr_order=popularity&srepoch=1795985702&srpvid=43b6aec42452d8b189fb2bbf7b89ba99&type=total&ucfs=1&" target="_blank" class="btn">El Postigo</a>
+                        <a href="https://www.booking.com/hotel/es/rl-ciudad-de-ubeda.es.html?aid=311090&label=hotel-91973-es-PbAt0jpgQMtjIcnPWoNsKwS434524063081%3Apl%3Ata%3Ap1%3Ap2%3Aac%3Aap%3Aneg%3Afi%3Atikwd-10653473922%3Alp9230689%3Ali%3Adec%3Adm%3Appccp%3DUmFuZG9tSVYkc2RlIyh9YcGt_tphEo8pawEozW2KQ80&sid=16ee15cfd8c4027056bb5dd2c4027278&dest_id=-405326&dest_type=city&dist=0&group_adults=2&group_children=0&hapos=4&hpos=4&no_rooms=1&req_adults=2&req_children=0&room1=A%2CA&sb_price_type=total&sr_order=popularity&srepoch=1795985757&srpvid=43b6aec42452d8b189fb2bbf7b89ba99&type=total&ucfs=1&" target="_blank" class="btn">Hotel Ciudad de Úbeda</a>
+                    </div>
+                </div>
+
+                <!-- BARES Y RESTAURANTES -->
+                <div class="interest-card">
+                    <h4>🍷 Bares y Restaurantes</h4>
+                    <p>Estos son algunos de nuestros bares favoritos. Buen tapeo, y comida típica de Úbeda</p>
+                    <div class="place-links">
+                        <a href="https://www.google.es/maps/place/Restaurante+Asador+Al+Andalus/@38.0089673,-3.3766518,3a,75y,90t/data=!3m8!1e2!3m6!1sCIHM0ogKEICAgICKzOukSA!2e10!3e12!6shttps:%2F%2Flh3.googleusercontent.com%2Fgrass-cs%2FAABkmLfVCQwdGni-RwmvskygHtfwJqeJR-KKuWexDi-O3_AgTeOfhW5tv1apsbZgKT2diMkhMP-IPnsnYrvOQcrigMQHR88w0zPpfDGDt04mZ6-mnbiCVtwhd3nRxZNvMTDGsyBgmpws%3Dw129-h86-k-no!7i4928!8i3264!4m7!3m6!1s0xd6ef47c2e0112f5:0x149f717aaf108b5c!8m2!3d38.0089673!4d-3.3766518!10e5!16s%2Fg%2F1v2jf7ss?hl=es&entry=ttu&g_ep=EgoyMDI2MTAxOC4wIKXMDSoASAFQAw%3D%3D" target="_blank" class="btn">Asador Al Andalus</a>
+                        <a href="https://www.google.es/maps/place/Restaurante+La+Imprenta/@38.0108378,-3.373655,660m/data=!3m2!1e3!4b1!4m6!3m5!1s0xd6ef479a1a09a55:0x48f5e4b93368c2a6!8m2!3d38.0108378!4d-3.3710801!16s%2Fg%2F1tfg908g?hl=es&entry=ttu&g_ep=EgoyMDI2MTEyMy4wIKXMDSoASAFQAw%3D%3D" target="_blank" class="btn">La Imprenta</a>
+                        <a href="https://www.google.es/maps/place/La+Calancha/@38.009278,-3.3746385,660m/data=!3m2!1e3!4b1!4m6!3m5!1s0xd6ef5b5581c3e5b:0x718029db0b84a4ef!8m2!3d38.009278!4d-3.3720636!16s%2Fg%2F11s75v3jjw?hl=es&entry=ttu&g_ep=EgoyMDI2MTEyMy4wIKXMDSoASAFQAw%3D%3D" target="_blank" class="btn">La Calancha</a>
+                        <a href="https://www.google.es/maps/place/Mes%C3%B3n+Gabino/@38.0111185,-3.367983,193m/data=!3m1!1e3!4m6!3m5!1s0xd6ef476ddab7c7f:0x163dfa4eb5eadd9e!8m2!3d38.0114055!4d-3.3666012!16s%2Fg%2F1td73bqs?hl=es&entry=ttu&g_ep=EgoyMDI2MTEyMy4wIKXMDSoASAFQAw%3D%3D" target="_blank" class="btn">Mesón Gabino</a>
+                        <a href="https://www.google.es/maps/place/Bar+Mama+Juana+%C3%9Abeda/@38.0118189,-3.3708113,660m/data=!3m2!1e3!4b1!4m6!3m5!1s0xd6ef47a9b060a013:0x9815d7b4a4fe7770!8m2!3d38.0118189!4d-3.3683279!16s%2Fg%2F11p13x8jh7?hl=es&entry=ttu&g_ep=EgoyMDI2MTEyMy4wIKXMDSoASAFQAw%3D%3D" target="_blank" class="btn">Mama Juana</a>
+                    </div>
+                </div>
+
+                <!-- PELUQUERÍAS -->
+                <div class="interest-card">
+                    <h4>✂️ Peluquerías</h4>
+                    <p>Opciones de peluquería y estética recomendadas para poneros a punto para el gran día.</p>
+                    <div class="place-links">
+                        <a href="https://www.google.es/maps/place/Mar%C3%ADa+Ruiz+Ruiz/@38.0096956,-3.3736809,330m/data=!3m1!1e3!4m10!1m2!2m1!1speluqueria!3m6!1s0xd6ef4797dfd66b7:0xad0d4252022d126!8m2!3d38.0096976!4d-3.3719233!15sCgpwZWx1cXVlcmlhWgwiCnBlbHVxdWVyaWGSAQxiZWF1dHlfc2Fsb26aASNDaFpEU1VoTk1HOW5TMFZKUTBGblNVTjZjR0ZQWWtsbkVBReABAPoBBAgtEEo!16s%2Fg%2F11pc9glbsm?hl=es&entry=ttu&g_ep=EgoyMDI2MTEyMy4wIKXMDSoASAFQAw%3D%3D" target="_blank" class="btn">María Ruiz Ruiz</a>
+                        <a href="https://www.google.es/maps/place/Myscel%C3%A1nea+Natural+Beauty/@38.0111361,-3.3723117,138m/data=!3m1!1e3!4m10!1m2!2m1!1speluqueria!3m6!1s0xd6ef479a1e4915b:0x9032c23bf6565732!8m2!3d38.01109!4d-3.37135!15sCgpwZWx1cXVlcmlhWgwiCnBlbHVxdWVyaWGSAQxiZWF1dHlfc2Fsb26aASRDaGREU1VoTk1HOW5TMFZKUTBGblNVUlNOSEpmWm1kM1JSQULgAQD6AQQIABAv!16s%2Fg%2F1tfd8b8p?hl=es&entry=ttu&g_ep=EgoyMDI2MTEyMy4wIKXMDSoASAFQAw%3D%3D" target="_blank" class="btn">Myscelánea Natural Beauty</a>
+                        <a href="https://www.google.es/maps/place/Peluquer%C3%ADa+Carmen/@38.0105258,-3.3772819,249m/data=!3m1!1e3!4m11!1m3!2m2!1speluqueria!6e1!3m6!1s0xd6ef47ef3af9759:0xe3287a15333aa13a!8m2!3d38.011074!4d-3.376248!15sCgpwZWx1cXVlcmlhWgwiCnBlbHVxdWVyaWGSAQpoYWlyX3NhbG9umgEjQ2haRFNVaE5NRzluUzBWSlEwRm5TVVExZWt4RGFFWlJFQUXgAQD6AQQIABA6!16s%2Fg%2F11f3x9v_3y?hl=es&entry=ttu&g_ep=EgoyMDI2MTEyMy4wIKXMDSoASAFQAw%3D%3D" target="_blank" class="btn">Peluquería Carmen</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <footer>
+        <p>Luna & Jose • 08.05.2027</p>
+    </footer>
+
+    <!-- SCRIPT DE INTERACTIVIDAD Y CUENTA ATRÁS -->
+    <script>
+        const menuToggle = document.getElementById('menuToggle');
+        const navLinks = document.getElementById('navLinks');
+        const navOverlay = document.getElementById('navOverlay');
+        const navItems = document.querySelectorAll('.nav-item');
+
+        function toggleMenu() {
+            menuToggle.classList.toggle('open');
+            navLinks.classList.toggle('active');
+            navOverlay.classList.toggle('active');
+        }
+
+        menuToggle.addEventListener('click', toggleMenu);
+        navOverlay.addEventListener('click', toggleMenu);
+
+        navItems.forEach(item => {
+            item.addEventListener('click', () => {
+                if (navLinks.classList.contains('active')) {
+                    toggleMenu();
+                }
+            });
+        });
+
+        // Cuenta atrás hasta el 8 de mayo de 2027 a las 13:00h (hora de la ceremonia)
+        const weddingDate = new Date('2027-05-08T13:00:00').getTime();
+
+        function updateCountdown() {
+            const now = new Date().getTime();
+            const distance = weddingDate - now;
+
+            if (distance <= 0) {
+                document.getElementById('days').textContent = '0';
+                document.getElementById('hours').textContent = '00';
+                document.getElementById('minutes').textContent = '00';
+                document.getElementById('seconds').textContent = '00';
+                return;
+            }
+
+            const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+            document.getElementById('days').textContent = String(days).padStart(2, '0');
+            document.getElementById('hours').textContent = String(hours).padStart(2, '0');
+            document.getElementById('minutes').textContent = String(minutes).padStart(2, '0');
+            document.getElementById('seconds').textContent = String(seconds).padStart(2, '0');
+        }
+
+        updateCountdown();
+        setInterval(updateCountdown, 1000);
+    </script>
+</body>
+</html>
