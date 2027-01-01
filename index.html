@@ -15,7 +15,8 @@
       --muted: #6c675e;
       --olive: #5f6f52;
       --olive-dark: #46543c;
-      --gold: #c6a15b;
+      --rose: #c97b84;
+      --rose-soft: rgba(201, 123, 132, 0.16);
       --line: rgba(42, 40, 36, 0.12);
       --radius: 18px;
     }
@@ -27,6 +28,7 @@
       background: var(--bg);
       color: var(--ink);
       line-height: 1.65;
+      overflow-x: hidden;
     }
 
     h1, h2, h3 {
@@ -35,9 +37,45 @@
       letter-spacing: 0.01em;
     }
 
+    /* Corazones laterales */
+    .side-hearts {
+      position: fixed;
+      top: 0;
+      bottom: 0;
+      width: 68px;
+      pointer-events: none;
+      z-index: 5;
+      display: none;
+      flex-direction: column;
+      justify-content: space-evenly;
+      align-items: center;
+      opacity: 0.55;
+    }
+    .side-hearts.left { left: 6px; }
+    .side-hearts.right { right: 6px; }
+    .side-hearts span {
+      color: var(--rose);
+      font-size: 1.35rem;
+      user-select: none;
+      animation: floatHeart 5s ease-in-out infinite;
+    }
+    .side-hearts span:nth-child(even) {
+      font-size: 1rem;
+      animation-delay: 1.8s;
+    }
+    @keyframes floatHeart {
+      0%, 100% { transform: translateY(0) scale(1); }
+      50% { transform: translateY(-7px) scale(1.08); }
+    }
+    @media (min-width: 1120px) {
+      .side-hearts { display: flex; }
+    }
+
     .container {
-      width: min(960px, 92%);
+      width: min(940px, 90%);
       margin: 0 auto;
+      position: relative;
+      z-index: 2;
     }
 
     /* Botón de música flotante */
@@ -65,11 +103,11 @@
 
     /* Portada */
     .hero {
-      min-height: 92vh;
+      min-height: 82vh;
       display: grid;
       place-items: center;
       text-align: center;
-      padding: 64px 20px;
+      padding: 72px 20px;
       background: radial-gradient(circle at top, #fffdf9 0%, #f1ece2 100%);
       border-bottom: 1px solid var(--line);
     }
@@ -88,39 +126,9 @@
     }
     .hero .subtitle {
       max-width: 560px;
-      margin: 0 auto 34px;
+      margin: 0 auto 32px;
       color: var(--muted);
       font-size: 1.05rem;
-    }
-
-    /* Cuenta atrás */
-    .countdown {
-      display: flex;
-      justify-content: center;
-      flex-wrap: wrap;
-      gap: 14px;
-      margin-bottom: 36px;
-    }
-    .time-box {
-      min-width: 84px;
-      background: var(--surface);
-      border: 1px solid var(--line);
-      border-radius: 14px;
-      padding: 14px 10px;
-      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.04);
-    }
-    .time-box span {
-      display: block;
-      font-family: 'Cormorant Garamond', Georgia, serif;
-      font-size: 2rem;
-      line-height: 1;
-      color: var(--olive-dark);
-    }
-    .time-box small {
-      font-size: 0.72rem;
-      text-transform: uppercase;
-      letter-spacing: 0.1em;
-      color: var(--muted);
     }
 
     .btn-primary {
@@ -141,10 +149,10 @@
     section { padding: 72px 0; }
     .section-title {
       text-align: center;
-      margin-bottom: 40px;
+      margin-bottom: 38px;
     }
     .section-title h2 { font-size: clamp(2rem, 4vw, 2.8rem); margin-bottom: 8px; }
-    .section-title p { color: var(--muted); max-width: 540px; margin: 0 auto; }
+    .section-title p { color: var(--muted); max-width: 560px; margin: 0 auto; }
 
     /* Momentos */
     .moments-grid {
@@ -161,7 +169,7 @@
     }
     .moment-card img {
       width: 100%;
-      height: 240px;
+      height: 250px;
       object-fit: cover;
       display: block;
       background: #e9e3d8;
@@ -170,7 +178,7 @@
     .moment-body h3 { font-size: 1.4rem; margin-bottom: 6px; }
     .moment-body p { color: var(--muted); font-size: 0.94rem; }
 
-    /* Quiz */
+    /* Quiz progresivo */
     .quiz-card {
       background: var(--surface);
       border: 1px solid var(--line);
@@ -180,25 +188,71 @@
       margin: 0 auto;
       box-shadow: 0 10px 28px rgba(0, 0, 0, 0.04);
     }
-    .quiz-q { margin-bottom: 24px; }
-    .quiz-q h3 { font-size: 1.35rem; margin-bottom: 10px; }
-    .quiz-options { display: grid; gap: 10px; }
-    .quiz-options label {
+    .quiz-progress {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.85rem;
+      color: var(--olive-dark);
+      font-weight: 600;
+      margin-bottom: 18px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--line);
+    }
+    .quiz-question h3 {
+      font-size: 1.45rem;
+      margin-bottom: 14px;
+    }
+    .quiz-options {
+      display: grid;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+    .quiz-option {
       display: flex;
       align-items: center;
       gap: 10px;
-      padding: 10px 14px;
+      padding: 12px 14px;
       border: 1px solid var(--line);
       border-radius: 12px;
       cursor: pointer;
-      transition: background 0.15s ease;
+      transition: background 0.15s ease, border-color 0.15s ease;
     }
-    .quiz-options label:hover { background: #f3eee5; }
+    .quiz-option:hover {
+      background: var(--rose-soft);
+      border-color: rgba(201, 123, 132, 0.45);
+    }
+    .quiz-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+    .btn-secondary {
+      background: transparent;
+      color: var(--ink);
+      border: 1px solid var(--line);
+      padding: 11px 20px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      cursor: pointer;
+    }
     .quiz-feedback {
       margin-top: 16px;
       font-weight: 500;
-      color: var(--olive-dark);
       min-height: 1.5em;
+    }
+    .feedback-ok { color: var(--olive-dark); }
+    .feedback-err { color: #9e3b47; }
+
+    .draft-box {
+      border: 1px dashed rgba(42, 40, 36, 0.25);
+      border-radius: 14px;
+      padding: 18px;
+      background: #faf7f2;
+      margin-bottom: 16px;
+      color: var(--muted);
+      font-size: 0.95rem;
     }
 
     /* Regalo final */
@@ -214,7 +268,7 @@
     .gift-box h2 { font-size: 2.3rem; margin-bottom: 12px; }
     .gift-box p { color: var(--muted); margin-bottom: 26px; }
     .locked-note {
-      font-size: 0.9rem;
+      font-size: 0.92rem;
       color: var(--muted);
       font-style: italic;
     }
@@ -230,27 +284,24 @@
 </head>
 <body>
 
-  <!-- Opcional: si subes musica.mp3, descomenta la línea de abajo -->
-  <!-- <audio id="bgAudio" src="musica.mp3" loop preload="none"></audio> -->
+  <aside class="side-hearts left" aria-hidden="true">
+    <span>♥</span><span>♡</span><span>♥</span><span>♡</span><span>♥</span>
+  </aside>
+  <aside class="side-hearts right" aria-hidden="true">
+    <span>♡</span><span>♥</span><span>♡</span><span>♥</span><span>♡</span>
+  </aside>
 
+  <audio id="bgAudio" src="cancion.mp3" loop preload="metadata"></audio>
   <button id="musicBtn" class="music-btn" type="button">🎵 Música: Off</button>
 
   <header class="hero">
     <div class="container">
-      <p class="eyebrow">13 de enero de 2017 — 13 de enero de 2027</p>
+      <p class="eyebrow">13 de enero de 2017 · 13 de enero de 2027</p>
       <h1>Diez Años Contigo</h1>
       <p class="subtitle">
-        Una década de risas, aprendizajes, cafés compartidos y mil historias que nos han traído hasta aquí. Gracias por cada día de estos 10 años.
+        Una década celebrando cada paso juntos. Gracias por estos diez años de amor, complicidad y recuerdos inolvidables.
       </p>
-
-      <div class="countdown" id="countdown">
-        <div class="time-box"><span id="days">--</span><small>Días</small></div>
-        <div class="time-box"><span id="hours">--</span><small>Horas</small></div>
-        <div class="time-box"><span id="minutes">--</span><small>Min</small></div>
-        <div class="time-box"><span id="seconds">--</span><small>Seg</small></div>
-      </div>
-
-      <a href="#momentos" class="btn-primary">Recorrer nuestra historia</a>
+      <a href="#momentos" class="btn-primary">Ver nuestros recuerdos</a>
     </div>
   </header>
 
@@ -258,31 +309,31 @@
     <div class="container">
       <div class="section-title">
         <h2>Nuestros momentos</h2>
-        <p>Tres recuerdos que resumen por qué celebramos diez años el 13 de enero de 2027.</p>
+        <p>Tres fotos que guardan parte de estos diez años.</p>
       </div>
 
       <div class="moments-grid">
         <article class="moment-card">
-          <img src="momento-1.jpg" alt="El comienzo de nuestra historia" />
+          <img src="novios1.png" alt="Recuerdo 1 de novios" />
           <div class="moment-body">
-            <h3>El principio</h3>
-            <p>Donde empezó todo el 13 de enero de 2017, sin imaginar lo bonito que vendría después.</p>
+            <h3>Primeros capítulos</h3>
+            <p>Cuando todo empezó y cada plan se sentía nuevo.</p>
           </div>
         </article>
 
         <article class="moment-card">
-          <img src="momento-2.jpg" alt="Escapadas y aventuras juntos" />
+          <img src="novios2.png" alt="Recuerdo 2 de novios" />
           <div class="moment-body">
-            <h3>Risas y planes</h3>
-            <p>Cada escapada improvisada y cada tarde tranquila que se convirtió en nuestro lugar favorito.</p>
+            <h3>Nuestro camino</h3>
+            <p>Risadas, viajes y tardes que siempre querré repetir.</p>
           </div>
         </article>
 
         <article class="moment-card">
-          <img src="momento-3.jpg" alt="Diez años después" />
+          <img src="novios3.png" alt="Recuerdo 3 de novios" />
           <div class="moment-body">
             <h3>Diez años después</h3>
-            <p>Seguimos eligiéndonos cada día, celebrando todo lo vivido y lo que aún nos queda por descubrir.</p>
+            <p>Seguimos sumando motivos para brindarnos por el futuro.</p>
           </div>
         </article>
       </div>
@@ -292,42 +343,19 @@
   <section id="quiz">
     <div class="container">
       <div class="section-title">
-        <h2>Pequeño test de aniversario</h2>
-        <p>Responde bien a estas tres preguntas para desbloquear la sorpresa final.</p>
+        <h2>Diez años, diez preguntas</h2>
+        <p>Una pregunta por año. Hasta que no aciertes la actual no se desbloquea la siguiente.</p>
       </div>
 
       <div class="quiz-card">
-        <form id="quizForm">
-          <div class="quiz-q">
-            <h3>1. ¿Qué día cumplimos 10 años juntos?</h3>
-            <div class="quiz-options">
-              <label><input type="radio" name="q1" value="a" /> 8 de mayo de 2027</label>
-              <label><input type="radio" name="q1" value="b" /> 13 de enero de 2027</label>
-              <label><input type="radio" name="q1" value="c" /> 14 de febrero de 2027</label>
-            </div>
-          </div>
+        <div class="quiz-progress">
+          <span id="questionCounter">Pregunta 1 de 10</span>
+          <span id="yearLabel">Año 1</span>
+        </div>
 
-          <div class="quiz-q">
-            <h3>2. ¿Cuántos años celebramos en este aniversario?</h3>
-            <div class="quiz-options">
-              <label><input type="radio" name="q2" value="a" /> 5 años</label>
-              <label><input type="radio" name="q2" value="b" /> 10 años</label>
-              <label><input type="radio" name="q2" value="c" /> 12 años</label>
-            </div>
-          </div>
+        <div id="questionArea"></div>
 
-          <div class="quiz-q">
-            <h3>3. ¿Qué es lo mejor de esta década?</h3>
-            <div class="quiz-options">
-              <label><input type="radio" name="q3" value="a" /> Haberla compartido contigo</label>
-              <label><input type="radio" name="q3" value="b" /> Que solo es el principio</label>
-              <label><input type="radio" name="q3" value="c" /> Todas las anteriores</label>
-            </div>
-          </div>
-
-          <button type="submit" class="btn-primary">Comprobar respuestas</button>
-          <p id="quizFeedback" class="quiz-feedback"></p>
-        </form>
+        <p id="quizFeedback" class="quiz-feedback"></p>
       </div>
     </div>
   </section>
@@ -335,104 +363,195 @@
   <section id="regalo">
     <div class="container">
       <div class="gift-box">
-        <h2>Tu sorpresa de 10.º aniversario</h2>
-        <p id="giftText">Supera el pequeño test de arriba para abrir el regalo que he preparado para el 13 de enero de 2027.</p>
+        <h2>Tu regalo de décimo aniversario</h2>
+        <p id="giftText">Completa las 10 preguntas del quiz para desbloquear tu sorpresa.</p>
         <div id="giftAction">
-          <p class="locked-note">🔒 Regalo bloqueado hasta completar el test</p>
+          <p class="locked-note">🔒 Regalo bloqueado hasta terminar las 10 preguntas</p>
         </div>
       </div>
     </div>
   </section>
 
   <footer>
-    <p>Hecho con todo el cariño para celebrar nuestros 10 años · 13/01/2027</p>
+    <p>Décimo aniversario · 13 de enero de 2027</p>
   </footer>
 
   <script>
-    // Cuenta atrás al 13 de enero de 2027 (00:00:00)
-    const targetDate = new Date("2027-01-13T00:00:00+01:00").getTime();
-    function updateCountdown() {
-      const now = Date.now();
-      const diff = targetDate - now;
-      if (diff <= 0) {
-        document.getElementById("days").textContent = "0";
-        document.getElementById("hours").textContent = "0";
-        document.getElementById("minutes").textContent = "0";
-        document.getElementById("seconds").textContent = "0";
-        return;
-      }
-      const d = Math.floor(diff / (1000 * 60 * 60 * 24));
-      const h = Math.floor((diff / (1000 * 60 * 60)) % 24);
-      const m = Math.floor((diff / (1000 * 60)) % 60);
-      const s = Math.floor((diff / 1000) % 60);
-      document.getElementById("days").textContent = d;
-      document.getElementById("hours").textContent = String(h).padStart(2, "0");
-      document.getElementById("minutes").textContent = String(m).padStart(2, "0");
-      document.getElementById("seconds").textContent = String(s).padStart(2, "0");
-    }
-    updateCountdown();
-    setInterval(updateCountdown, 1000);
-
-    // Reproductor de música (Web Audio API suave)
+    // Música con cancion.mp3
+    const bgAudio = document.getElementById("bgAudio");
     const musicBtn = document.getElementById("musicBtn");
-    let audioCtx = null;
     let isPlaying = false;
-    let intervalId = null;
 
-    function playSoftNotes() {
-      const notes = [261.63, 329.63, 392.00, 523.25, 392.00, 329.63];
-      let step = 0;
-      intervalId = setInterval(() => {
-        if (!audioCtx) return;
-        const osc = audioCtx.createOscillator();
-        const gain = audioCtx.createGain();
-        osc.type = "sine";
-        osc.frequency.value = notes[step % notes.length];
-        gain.gain.setValueAtTime(0.001, audioCtx.currentTime);
-        gain.gain.exponentialRampToValueAtTime(0.04, audioCtx.currentTime + 0.25);
-        gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 1.4);
-        osc.connect(gain);
-        gain.connect(audioCtx.destination);
-        osc.start();
-        osc.stop(audioCtx.currentTime + 1.5);
-        step++;
-      }, 950);
-    }
-
-    musicBtn.addEventListener("click", () => {
+    musicBtn.addEventListener("click", async () => {
       if (!isPlaying) {
-        audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-        playSoftNotes();
-        isPlaying = true;
-        musicBtn.classList.add("playing");
-        musicBtn.textContent = "⏸ Música: On";
+        try {
+          await bgAudio.play();
+          isPlaying = true;
+          musicBtn.classList.add("playing");
+          musicBtn.textContent = "⏸ Música: On";
+        } catch (err) {
+          musicBtn.textContent = "🎵 Revisa cancion.mp3";
+        }
       } else {
-        clearInterval(intervalId);
-        if (audioCtx) audioCtx.close();
-        audioCtx = null;
+        bgAudio.pause();
         isPlaying = false;
         musicBtn.classList.remove("playing");
         musicBtn.textContent = "🎵 Música: Off";
       }
     });
 
-    // Validación del quiz
-    document.getElementById("quizForm").addEventListener("submit", (e) => {
-      e.preventDefault();
-      const q1 = document.querySelector('input[name="q1"]:checked')?.value;
-      const q2 = document.querySelector('input[name="q2"]:checked')?.value;
-      const q3 = document.querySelector('input[name="q3"]:checked')?.value;
-      const feedback = document.getElementById("quizFeedback");
-
-      if (q1 === "b" && q2 === "b" && q3 === "c") {
-        feedback.textContent = "¡Pleno! Diez años juntos y nos conocemos a la perfección.";
-        document.getElementById("giftText").textContent = "Aquí tienes tu regalo de décimo aniversario. ¡Feliz 13 de enero de 2027!";
-        document.getElementById("giftAction").innerHTML =
-          '<a class="btn-primary" target="_blank" rel="noopener noreferrer" href="https://app.turitop.com/booking/box/A837/P14/es/0/0/0/0?only_gift=1&loading=1">Abrir mi regalo 🎁</a>';
-      } else {
-        feedback.textContent = "Casi... revisa las respuestas e inténtalo de nuevo.";
+    // Quiz progresivo (10 preguntas, una por año)
+    const questions = [
+      {
+        year: "Año 1",
+        text: "Empezamos por una facilita: ¿cuál fue el bar de nuestra primera cita?",
+        options: [
+          { key: "a", label: "a) El Yelmo" },
+          { key: "b", label: "b) El Mirador" },
+          { key: "c", label: "c) Cuzco" }
+        ],
+        correct: "b"
+      },
+      {
+        year: "Año 2",
+        text: "¿Cuál fue el primer musical que hemos visto juntos?",
+        options: [
+          { key: "a", label: "a) Aladdín" },
+          { key: "b", label: "b) Anastasia" },
+          { key: "c", label: "c) El Rey León" }
+        ],
+        correct: "c"
+      },
+      {
+        year: "Año 3",
+        text: "Nombre de nuestra canción favorita (romántica):",
+        options: [
+          { key: "a", label: "a) Love" },
+          { key: "b", label: "b) Perfect" },
+          { key: "c", label: "c) Without You" }
+        ],
+        correct: "b"
+      },
+      {
+        year: "Año 4",
+        text: "Número de piso de la calle de nuestro primer nidito de amor:",
+        options: [
+          { key: "a", label: "a) 6" },
+          { key: "b", label: "b) 16" },
+          { key: "c", label: "c) 8" }
+        ],
+        correct: "a"
+      },
+      {
+        year: "Año 5",
+        text: "¿Cuál fue el primer partido de Primera División que hemos visto juntos?",
+        options: [
+          { key: "a", label: "a) Barcelona - Granada" },
+          { key: "b", label: "b) Real Madrid - Betis" },
+          { key: "c", label: "c) Espanyol - Osasuna" }
+        ],
+        correct: "b"
+      },
+      { year: "Año 6", blank: true },
+      { year: "Año 7", blank: true },
+      { year: "Año 8", blank: true },
+      { year: "Año 9", blank: true },
+      {
+        year: "Año 10",
+        text: "Última pregunta: ¿listos para celebrar diez años juntos?",
+        options: [
+          { key: "a", label: "a) ¡Sí, por muchos más!" },
+          { key: "b", label: "b) Todavía no" }
+        ],
+        correct: "a"
       }
-    });
+    ];
+
+    let currentIndex = 0;
+    const questionArea = document.getElementById("questionArea");
+    const questionCounter = document.getElementById("questionCounter");
+    const yearLabel = document.getElementById("yearLabel");
+    const quizFeedback = document.getElementById("quizFeedback");
+
+    function renderQuestion() {
+      const q = questions[currentIndex];
+      questionCounter.textContent = `Pregunta ${currentIndex + 1} de ${questions.length}`;
+      yearLabel.textContent = q.year;
+      quizFeedback.textContent = "";
+      quizFeedback.className = "quiz-feedback";
+
+      if (q.blank) {
+        questionArea.innerHTML = `
+          <div class="draft-box">
+            <strong>Pregunta pendiente de completar.</strong> Cuando quieras añadir la pregunta del ${q.year}, edita el array <code>questions</code> en el código.
+          </div>
+          <div class="quiz-actions">
+            <button type="button" class="btn-primary" id="skipBlankBtn">Continuar a la siguiente</button>
+          </div>
+        `;
+        document.getElementById("skipBlankBtn").addEventListener("click", () => {
+          currentIndex++;
+          renderQuestion();
+        });
+        return;
+      }
+
+      const optionsHtml = q.options.map(opt => `
+        <label class="quiz-option">
+          <input type="radio" name="currentQ" value="${opt.key}" />
+          <span>${opt.label}</span>
+        </label>
+      `).join("");
+
+      questionArea.innerHTML = `
+        <div class="quiz-question">
+          <h3>${q.text}</h3>
+          <div class="quiz-options">${optionsHtml}</div>
+        </div>
+        <div class="quiz-actions">
+          <button type="button" class="btn-primary" id="checkBtn">Comprobar respuesta</button>
+        </div>
+      `;
+
+      document.getElementById("checkBtn").addEventListener("click", () => {
+        const selected = document.querySelector('input[name="currentQ"]:checked')?.value;
+        if (!selected) {
+          quizFeedback.textContent = "Elige una opción antes de comprobar.";
+          quizFeedback.className = "quiz-feedback feedback-err";
+          return;
+        }
+
+        if (selected === q.correct) {
+          quizFeedback.textContent = "¡Correcto! Pasamos a la siguiente...";
+          quizFeedback.className = "quiz-feedback feedback-ok";
+
+          setTimeout(() => {
+            if (currentIndex < questions.length - 1) {
+              currentIndex++;
+              renderQuestion();
+            } else {
+              unlockGift();
+            }
+          }, 550);
+        } else {
+          quizFeedback.textContent = "Esa no es... inténtalo de nuevo para avanzar.";
+          quizFeedback.className = "quiz-feedback feedback-err";
+        }
+      });
+    }
+
+    function unlockGift() {
+      questionArea.innerHTML = `
+        <div class="draft-box" style="background:#f3f6f0;border-color:rgba(95,111,82,0.35);color:var(--olive-dark);">
+          <strong>¡Quiz completado!</strong> Ya tienes desbloqueado el regalo de nuestro décimo aniversario.
+        </div>
+      `;
+      document.getElementById("giftText").textContent = "¡Feliz décimo aniversario! Aquí tienes vuestra escapada de relax:";
+      document.getElementById("giftAction").innerHTML =
+        '<a class="btn-primary" target="_blank" rel="noopener noreferrer" href="https://granada.hammamalandalus.com/">Abrir regalo · Hammam Al Ándalus Granada 🎁</a>';
+    }
+
+    renderQuestion();
   </script>
 </body>
 </html>
